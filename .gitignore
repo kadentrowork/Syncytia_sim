@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+venv/
+env/
+ENV/
+build/
+dist/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs and editors
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+*.log
+*.tmp
+
+# OneDrive temp files
+~$*
+
+# Outputs and generated data
+outputs/
+output*/
+updatedmasks*/
+updatedMask*/*
+*.csv
+
+# Large image files (TIFF) -- ignore by default. Use Git LFS if you want these tracked.
+*.tif
+*.tiff
+MatchSegmentation08.nb
+
+# Optional: ignore large archive or binary dataset files
+*.zip
+*.tar
+*.tar.gz

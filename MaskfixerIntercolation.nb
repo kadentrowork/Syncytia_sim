@@ -1,0 +1,688 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 14.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     26375,        680]
+NotebookOptionsPosition[     25708,        662]
+NotebookOutlinePosition[     26128,        679]
+CellTagsIndexPosition[     26085,        676]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+  "inputDirectory", " ", "=", " ", 
+   "\"\<C:\\\\Users\\\\kaden\\\\OneDrive\\\\Desktop\\\\Hutson Lab \
+Research\\\\kaden\\\\outputs\\\\output unwounded 3hr\>\""}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+  "outputDirectory", " ", "=", " ", 
+   "\"\<C:\\\\Users\\\\kaden\\\\OneDrive\\\\Desktop\\\\Hutson Lab \
+Research\\\\kaden\\\\updatedmasksintercolation\\\\updatedMasks unwounded \
+3hr\>\""}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"files", " ", "=", " ", 
+   RowBox[{"FileNames", "[", 
+    RowBox[{"All", ",", "inputDirectory"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"images", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"ImageAdjust", "[", 
+      RowBox[{"Import", "[", 
+       RowBox[{"files", "[", 
+        RowBox[{"[", "i", "]"}], "]"}], "]"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", 
+       RowBox[{"Length", "[", "files", "]"}]}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"w", ",", "h"}], "}"}], " ", "=", " ", 
+   RowBox[{"ImageDimensions", "[", 
+    RowBox[{"images", "[", 
+     RowBox[{"[", "1", "]"}], "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"pixelArrays", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"ImageData", "[", 
+      RowBox[{"#", ",", "\"\<Bit16\>\""}], "]"}], "&"}], "/@", "images"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fixedMasks", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Do", "[", 
+       RowBox[{
+        RowBox[{"Do", "[", "\[IndentingNewLine]", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"values", " ", "=", " ", 
+            RowBox[{
+             RowBox[{"pixelArrays", "[", 
+              RowBox[{"[", "n", "]"}], "]"}], "[", 
+             RowBox[{"[", 
+              RowBox[{
+               RowBox[{"i", ";;", 
+                RowBox[{"i", "+", 
+                 RowBox[{"Mod", "[", 
+                  RowBox[{"k", ",", "2"}], "]"}]}]}], ",", 
+               RowBox[{"j", ";;", 
+                RowBox[{"j", "+", "1", "-", 
+                 RowBox[{"Mod", "[", 
+                  RowBox[{"k", ",", "2"}], "]"}]}]}]}], "]"}], "]"}]}], ";", 
+           "\[IndentingNewLine]", 
+           RowBox[{"valueSet", " ", "=", " ", 
+            RowBox[{"Sort", "[", 
+             RowBox[{"Flatten", "[", 
+              RowBox[{
+               RowBox[{"pixelArrays", "[", 
+                RowBox[{"[", "n", "]"}], "]"}], "[", 
+               RowBox[{"[", 
+                RowBox[{
+                 RowBox[{"i", ";;", 
+                  RowBox[{"i", "+", 
+                   RowBox[{"Mod", "[", 
+                    RowBox[{"k", ",", "2"}], "]"}]}]}], ",", 
+                 RowBox[{"j", ";;", 
+                  RowBox[{"j", "+", "1", "-", 
+                   RowBox[{"Mod", "[", 
+                    RowBox[{"k", ",", "2"}], "]"}]}]}]}], "]"}], "]"}], "]"}],
+              "]"}]}], ";", "\[IndentingNewLine]", 
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{"MemberQ", "[", 
+              RowBox[{"valueSet", ",", "0"}], "]"}], ",", 
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{"pixelArrays", "[", 
+                 RowBox[{"[", "n", "]"}], "]"}], "[", 
+                RowBox[{"[", 
+                 RowBox[{"i", ",", "j"}], "]"}], "]"}], "=", 
+               RowBox[{"valueSet", "[", 
+                RowBox[{"[", 
+                 RowBox[{"-", "1"}], "]"}], "]"}]}], ";", 
+              RowBox[{
+               RowBox[{"pixelArrays", "[", 
+                RowBox[{"[", "n", "]"}], "]"}], "[", 
+               RowBox[{"[", 
+                RowBox[{
+                 RowBox[{"i", "+", 
+                  RowBox[{"Mod", "[", 
+                   RowBox[{"k", ",", "2"}], "]"}]}], ",", 
+                 RowBox[{"j", "+", "1", "-", 
+                  RowBox[{"Mod", "[", 
+                   RowBox[{"k", ",", "2"}], "]"}]}]}], "]"}], "]"}]}]}], 
+            "]"}]}], ",", "\[IndentingNewLine]", 
+          RowBox[{"{", 
+           RowBox[{"j", ",", 
+            RowBox[{"1", "+", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "3"}], "]"}]}], ",", 
+            RowBox[{"w", "-", "1"}], ",", 
+            RowBox[{"1", "+", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "2"}], "]"}]}]}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"i", ",", 
+            RowBox[{"1", "+", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "3"}], "]"}]}], ",", 
+            RowBox[{"h", "-", "1"}], ",", 
+            RowBox[{"1", "+", "1", "-", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "2"}], "]"}]}]}], "}"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", "24"}], "}"}]}], "]"}], ";", 
+      RowBox[{"Image", "[", 
+       RowBox[{
+        RowBox[{"pixelArrays", "[", 
+         RowBox[{"[", "n", "]"}], "]"}], ",", "\"\<Bit16\>\""}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"n", ",", 
+       RowBox[{"Length", "[", "pixelArrays", "]"}]}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Export", "[", 
+    RowBox[{
+     RowBox[{"outputDirectory", "<>", "\"\<\\\\fixedMask\>\"", " ", "<>", " ", 
+      RowBox[{"ToString", "[", "i", "]"}], "<>", "\"\<.tif\>\""}], ",", 
+     RowBox[{"fixedMasks", "[", 
+      RowBox[{"[", "i", "]"}], "]"}]}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", 
+     RowBox[{"Length", "[", "fixedMasks", "]"}]}], "}"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.931194155934681*^9, 3.9311942002853384`*^9}, {
+   3.931194270873247*^9, 3.931194347230669*^9}, {3.931194390527977*^9, 
+   3.93119448980516*^9}, {3.9311945239950466`*^9, 3.9311945466041746`*^9}, {
+   3.931194617208046*^9, 3.931194766575199*^9}, {3.9311953874422207`*^9, 
+   3.931195391080091*^9}, {3.9311954512551765`*^9, 3.931195462070353*^9}, 
+   3.931195875091795*^9, {3.9311963629688663`*^9, 3.931196371741186*^9}, {
+   3.931196492963789*^9, 3.931196503672121*^9}, {3.931196898961695*^9, 
+   3.9311969048402157`*^9}, {3.931196948425257*^9, 3.931196971767746*^9}, {
+   3.9311973614153237`*^9, 3.931197365833683*^9}, {3.9487578071852417`*^9, 
+   3.948757842514969*^9}, 3.9487579080991783`*^9, {3.948757947545582*^9, 
+   3.948758011675604*^9}, 3.9487587155966015`*^9, {3.948807124473387*^9, 
+   3.9488071544082603`*^9}, {3.9488072939016438`*^9, 3.948807317719242*^9}, {
+   3.952954408156322*^9, 3.952954443120805*^9}, {3.952954661108039*^9, 
+   3.9529547058003316`*^9}, {3.952954803865595*^9, 3.9529548224454045`*^9}},
+ CellLabel->"In[27]:=",ExpressionUUID->"435defd4-a5c3-8f4f-b396-49f45de57a8f"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+  "inputDirectory", " ", "=", " ", 
+   "\"\<C:\\\\Users\\\\kaden\\\\OneDrive\\\\Desktop\\\\Hutson Lab \
+Research\\\\kaden\\\\outputs\\\\output unwounded 5hr\>\""}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+  "outputDirectory", " ", "=", " ", 
+   "\"\<C:\\\\Users\\\\kaden\\\\OneDrive\\\\Desktop\\\\Hutson Lab \
+Research\\\\kaden\\\\updatedmasksintercolation\\\\updatedMasks unwounded \
+5hr\>\""}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"files", " ", "=", " ", 
+   RowBox[{"FileNames", "[", 
+    RowBox[{"All", ",", "inputDirectory"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"images", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"ImageAdjust", "[", 
+      RowBox[{"Import", "[", 
+       RowBox[{"files", "[", 
+        RowBox[{"[", "i", "]"}], "]"}], "]"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", 
+       RowBox[{"Length", "[", "files", "]"}]}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"w", ",", "h"}], "}"}], " ", "=", " ", 
+   RowBox[{"ImageDimensions", "[", 
+    RowBox[{"images", "[", 
+     RowBox[{"[", "1", "]"}], "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"pixelArrays", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"ImageData", "[", 
+      RowBox[{"#", ",", "\"\<Bit16\>\""}], "]"}], "&"}], "/@", "images"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fixedMasks", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Do", "[", 
+       RowBox[{
+        RowBox[{"Do", "[", "\[IndentingNewLine]", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"values", " ", "=", " ", 
+            RowBox[{
+             RowBox[{"pixelArrays", "[", 
+              RowBox[{"[", "n", "]"}], "]"}], "[", 
+             RowBox[{"[", 
+              RowBox[{
+               RowBox[{"i", ";;", 
+                RowBox[{"i", "+", 
+                 RowBox[{"Mod", "[", 
+                  RowBox[{"k", ",", "2"}], "]"}]}]}], ",", 
+               RowBox[{"j", ";;", 
+                RowBox[{"j", "+", "1", "-", 
+                 RowBox[{"Mod", "[", 
+                  RowBox[{"k", ",", "2"}], "]"}]}]}]}], "]"}], "]"}]}], ";", 
+           "\[IndentingNewLine]", 
+           RowBox[{"valueSet", " ", "=", " ", 
+            RowBox[{"Sort", "[", 
+             RowBox[{"Flatten", "[", 
+              RowBox[{
+               RowBox[{"pixelArrays", "[", 
+                RowBox[{"[", "n", "]"}], "]"}], "[", 
+               RowBox[{"[", 
+                RowBox[{
+                 RowBox[{"i", ";;", 
+                  RowBox[{"i", "+", 
+                   RowBox[{"Mod", "[", 
+                    RowBox[{"k", ",", "2"}], "]"}]}]}], ",", 
+                 RowBox[{"j", ";;", 
+                  RowBox[{"j", "+", "1", "-", 
+                   RowBox[{"Mod", "[", 
+                    RowBox[{"k", ",", "2"}], "]"}]}]}]}], "]"}], "]"}], "]"}],
+              "]"}]}], ";", "\[IndentingNewLine]", 
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{"MemberQ", "[", 
+              RowBox[{"valueSet", ",", "0"}], "]"}], ",", 
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{"pixelArrays", "[", 
+                 RowBox[{"[", "n", "]"}], "]"}], "[", 
+                RowBox[{"[", 
+                 RowBox[{"i", ",", "j"}], "]"}], "]"}], "=", 
+               RowBox[{"valueSet", "[", 
+                RowBox[{"[", 
+                 RowBox[{"-", "1"}], "]"}], "]"}]}], ";", 
+              RowBox[{
+               RowBox[{"pixelArrays", "[", 
+                RowBox[{"[", "n", "]"}], "]"}], "[", 
+               RowBox[{"[", 
+                RowBox[{
+                 RowBox[{"i", "+", 
+                  RowBox[{"Mod", "[", 
+                   RowBox[{"k", ",", "2"}], "]"}]}], ",", 
+                 RowBox[{"j", "+", "1", "-", 
+                  RowBox[{"Mod", "[", 
+                   RowBox[{"k", ",", "2"}], "]"}]}]}], "]"}], "]"}]}]}], 
+            "]"}]}], ",", "\[IndentingNewLine]", 
+          RowBox[{"{", 
+           RowBox[{"j", ",", 
+            RowBox[{"1", "+", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "3"}], "]"}]}], ",", 
+            RowBox[{"w", "-", "1"}], ",", 
+            RowBox[{"1", "+", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "2"}], "]"}]}]}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"i", ",", 
+            RowBox[{"1", "+", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "3"}], "]"}]}], ",", 
+            RowBox[{"h", "-", "1"}], ",", 
+            RowBox[{"1", "+", "1", "-", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "2"}], "]"}]}]}], "}"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", "24"}], "}"}]}], "]"}], ";", 
+      RowBox[{"Image", "[", 
+       RowBox[{
+        RowBox[{"pixelArrays", "[", 
+         RowBox[{"[", "n", "]"}], "]"}], ",", "\"\<Bit16\>\""}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"n", ",", 
+       RowBox[{"Length", "[", "pixelArrays", "]"}]}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Export", "[", 
+    RowBox[{
+     RowBox[{"outputDirectory", "<>", "\"\<\\\\fixedMask\>\"", " ", "<>", " ", 
+      RowBox[{"ToString", "[", "i", "]"}], "<>", "\"\<.tif\>\""}], ",", 
+     RowBox[{"fixedMasks", "[", 
+      RowBox[{"[", "i", "]"}], "]"}]}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", 
+     RowBox[{"Length", "[", "fixedMasks", "]"}]}], "}"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.931194155934681*^9, 3.9311942002853384`*^9}, {
+   3.931194270873247*^9, 3.931194347230669*^9}, {3.931194390527977*^9, 
+   3.93119448980516*^9}, {3.9311945239950466`*^9, 3.9311945466041746`*^9}, {
+   3.931194617208046*^9, 3.931194766575199*^9}, {3.9311953874422207`*^9, 
+   3.931195391080091*^9}, {3.9311954512551765`*^9, 3.931195462070353*^9}, 
+   3.931195875091795*^9, {3.9311963629688663`*^9, 3.931196371741186*^9}, {
+   3.931196492963789*^9, 3.931196503672121*^9}, {3.931196898961695*^9, 
+   3.9311969048402157`*^9}, {3.931196948425257*^9, 3.931196971767746*^9}, {
+   3.9311973614153237`*^9, 3.931197365833683*^9}, {3.9487578071852417`*^9, 
+   3.948757842514969*^9}, 3.9487579080991783`*^9, {3.948757947545582*^9, 
+   3.948758011675604*^9}, 3.9487587155966015`*^9, {3.948807124473387*^9, 
+   3.9488071544082603`*^9}, {3.9488072939016438`*^9, 3.948807317719242*^9}, {
+   3.952954408156322*^9, 3.952954443120805*^9}, {3.952954661108039*^9, 
+   3.9529547058003316`*^9}, {3.952954803865595*^9, 3.952954876179905*^9}},
+ CellLabel->"In[35]:=",ExpressionUUID->"cac4a2c9-946a-4c42-b0d1-088d7480f5c9"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+  "inputDirectory", " ", "=", " ", 
+   "\"\<C:\\\\Users\\\\sybbure-creative\\\\Desktop\\\\Kadens research stuff\\\
+\\kaden\\\\outputs\\\\image oct 5 pupa4\>\""}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+  "outputDirectory", " ", "=", " ", 
+   "\"\<C:\\\\Users\\\\sybbure-creative\\\\Desktop\\\\Kadens research stuff\\\
+\\kaden\\\\updatedmasks\\\\updatedmasks oct5 pupa4\>\""}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"files", " ", "=", " ", 
+   RowBox[{"FileNames", "[", 
+    RowBox[{"All", ",", "inputDirectory"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"images", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"ImageAdjust", "[", 
+      RowBox[{"Import", "[", 
+       RowBox[{"files", "[", 
+        RowBox[{"[", "i", "]"}], "]"}], "]"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", 
+       RowBox[{"Length", "[", "files", "]"}]}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"w", ",", "h"}], "}"}], " ", "=", " ", 
+   RowBox[{"ImageDimensions", "[", 
+    RowBox[{"images", "[", 
+     RowBox[{"[", "1", "]"}], "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"pixelArrays", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"ImageData", "[", 
+      RowBox[{"#", ",", "\"\<Bit16\>\""}], "]"}], "&"}], "/@", "images"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fixedMasks", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Do", "[", 
+       RowBox[{
+        RowBox[{"Do", "[", "\[IndentingNewLine]", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"values", " ", "=", " ", 
+            RowBox[{
+             RowBox[{"pixelArrays", "[", 
+              RowBox[{"[", "n", "]"}], "]"}], "[", 
+             RowBox[{"[", 
+              RowBox[{
+               RowBox[{"i", ";;", 
+                RowBox[{"i", "+", 
+                 RowBox[{"Mod", "[", 
+                  RowBox[{"k", ",", "2"}], "]"}]}]}], ",", 
+               RowBox[{"j", ";;", 
+                RowBox[{"j", "+", "1", "-", 
+                 RowBox[{"Mod", "[", 
+                  RowBox[{"k", ",", "2"}], "]"}]}]}]}], "]"}], "]"}]}], ";", 
+           "\[IndentingNewLine]", 
+           RowBox[{"valueSet", " ", "=", " ", 
+            RowBox[{"Sort", "[", 
+             RowBox[{"Flatten", "[", 
+              RowBox[{
+               RowBox[{"pixelArrays", "[", 
+                RowBox[{"[", "n", "]"}], "]"}], "[", 
+               RowBox[{"[", 
+                RowBox[{
+                 RowBox[{"i", ";;", 
+                  RowBox[{"i", "+", 
+                   RowBox[{"Mod", "[", 
+                    RowBox[{"k", ",", "2"}], "]"}]}]}], ",", 
+                 RowBox[{"j", ";;", 
+                  RowBox[{"j", "+", "1", "-", 
+                   RowBox[{"Mod", "[", 
+                    RowBox[{"k", ",", "2"}], "]"}]}]}]}], "]"}], "]"}], "]"}],
+              "]"}]}], ";", "\[IndentingNewLine]", 
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{"MemberQ", "[", 
+              RowBox[{"valueSet", ",", "0"}], "]"}], ",", 
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{"pixelArrays", "[", 
+                 RowBox[{"[", "n", "]"}], "]"}], "[", 
+                RowBox[{"[", 
+                 RowBox[{"i", ",", "j"}], "]"}], "]"}], "=", 
+               RowBox[{"valueSet", "[", 
+                RowBox[{"[", 
+                 RowBox[{"-", "1"}], "]"}], "]"}]}], ";", 
+              RowBox[{
+               RowBox[{"pixelArrays", "[", 
+                RowBox[{"[", "n", "]"}], "]"}], "[", 
+               RowBox[{"[", 
+                RowBox[{
+                 RowBox[{"i", "+", 
+                  RowBox[{"Mod", "[", 
+                   RowBox[{"k", ",", "2"}], "]"}]}], ",", 
+                 RowBox[{"j", "+", "1", "-", 
+                  RowBox[{"Mod", "[", 
+                   RowBox[{"k", ",", "2"}], "]"}]}]}], "]"}], "]"}]}]}], 
+            "]"}]}], ",", "\[IndentingNewLine]", 
+          RowBox[{"{", 
+           RowBox[{"j", ",", 
+            RowBox[{"1", "+", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "3"}], "]"}]}], ",", 
+            RowBox[{"w", "-", "1"}], ",", 
+            RowBox[{"1", "+", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "2"}], "]"}]}]}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"i", ",", 
+            RowBox[{"1", "+", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "3"}], "]"}]}], ",", 
+            RowBox[{"h", "-", "1"}], ",", 
+            RowBox[{"1", "+", "1", "-", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "2"}], "]"}]}]}], "}"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", "24"}], "}"}]}], "]"}], ";", 
+      RowBox[{"Image", "[", 
+       RowBox[{
+        RowBox[{"pixelArrays", "[", 
+         RowBox[{"[", "n", "]"}], "]"}], ",", "\"\<Bit16\>\""}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"n", ",", 
+       RowBox[{"Length", "[", "pixelArrays", "]"}]}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Export", "[", 
+    RowBox[{
+     RowBox[{"outputDirectory", "<>", "\"\<\\\\fixedMask\>\"", " ", "<>", " ", 
+      RowBox[{"ToString", "[", "i", "]"}], "<>", "\"\<.tif\>\""}], ",", 
+     RowBox[{"fixedMasks", "[", 
+      RowBox[{"[", "i", "]"}], "]"}]}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", 
+     RowBox[{"Length", "[", "fixedMasks", "]"}]}], "}"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.948807345319866*^9, 3.9488073560008926`*^9}, 
+   3.9488155685552216`*^9},
+ CellLabel->"In[25]:=",ExpressionUUID->"e0ee3b95-6c8b-a044-8f7b-e8279da5ad22"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+  "inputDirectory", " ", "=", " ", 
+   "\"\<C:\\\\Users\\\\sybbure-creative\\\\Desktop\\\\Kadens research stuff\\\
+\\kaden\\\\outputs\\\\oct 5 pupa5\>\""}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+  "outputDirectory", " ", "=", " ", 
+   "\"\<C:\\\\Users\\\\sybbure-creative\\\\Desktop\\\\Kadens research stuff\\\
+\\kaden\\\\updatedmasks\\\\updated masks oct 5 pupa 5\>\""}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"files", " ", "=", " ", 
+   RowBox[{"FileNames", "[", 
+    RowBox[{"All", ",", "inputDirectory"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"images", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"ImageAdjust", "[", 
+      RowBox[{"Import", "[", 
+       RowBox[{"files", "[", 
+        RowBox[{"[", "i", "]"}], "]"}], "]"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", 
+       RowBox[{"Length", "[", "files", "]"}]}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"w", ",", "h"}], "}"}], " ", "=", " ", 
+   RowBox[{"ImageDimensions", "[", 
+    RowBox[{"images", "[", 
+     RowBox[{"[", "1", "]"}], "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"pixelArrays", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"ImageData", "[", 
+      RowBox[{"#", ",", "\"\<Bit16\>\""}], "]"}], "&"}], "/@", "images"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fixedMasks", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Do", "[", 
+       RowBox[{
+        RowBox[{"Do", "[", "\[IndentingNewLine]", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"values", " ", "=", " ", 
+            RowBox[{
+             RowBox[{"pixelArrays", "[", 
+              RowBox[{"[", "n", "]"}], "]"}], "[", 
+             RowBox[{"[", 
+              RowBox[{
+               RowBox[{"i", ";;", 
+                RowBox[{"i", "+", 
+                 RowBox[{"Mod", "[", 
+                  RowBox[{"k", ",", "2"}], "]"}]}]}], ",", 
+               RowBox[{"j", ";;", 
+                RowBox[{"j", "+", "1", "-", 
+                 RowBox[{"Mod", "[", 
+                  RowBox[{"k", ",", "2"}], "]"}]}]}]}], "]"}], "]"}]}], ";", 
+           "\[IndentingNewLine]", 
+           RowBox[{"valueSet", " ", "=", " ", 
+            RowBox[{"Sort", "[", 
+             RowBox[{"Flatten", "[", 
+              RowBox[{
+               RowBox[{"pixelArrays", "[", 
+                RowBox[{"[", "n", "]"}], "]"}], "[", 
+               RowBox[{"[", 
+                RowBox[{
+                 RowBox[{"i", ";;", 
+                  RowBox[{"i", "+", 
+                   RowBox[{"Mod", "[", 
+                    RowBox[{"k", ",", "2"}], "]"}]}]}], ",", 
+                 RowBox[{"j", ";;", 
+                  RowBox[{"j", "+", "1", "-", 
+                   RowBox[{"Mod", "[", 
+                    RowBox[{"k", ",", "2"}], "]"}]}]}]}], "]"}], "]"}], "]"}],
+              "]"}]}], ";", "\[IndentingNewLine]", 
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{"MemberQ", "[", 
+              RowBox[{"valueSet", ",", "0"}], "]"}], ",", 
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{"pixelArrays", "[", 
+                 RowBox[{"[", "n", "]"}], "]"}], "[", 
+                RowBox[{"[", 
+                 RowBox[{"i", ",", "j"}], "]"}], "]"}], "=", 
+               RowBox[{"valueSet", "[", 
+                RowBox[{"[", 
+                 RowBox[{"-", "1"}], "]"}], "]"}]}], ";", 
+              RowBox[{
+               RowBox[{"pixelArrays", "[", 
+                RowBox[{"[", "n", "]"}], "]"}], "[", 
+               RowBox[{"[", 
+                RowBox[{
+                 RowBox[{"i", "+", 
+                  RowBox[{"Mod", "[", 
+                   RowBox[{"k", ",", "2"}], "]"}]}], ",", 
+                 RowBox[{"j", "+", "1", "-", 
+                  RowBox[{"Mod", "[", 
+                   RowBox[{"k", ",", "2"}], "]"}]}]}], "]"}], "]"}]}]}], 
+            "]"}]}], ",", "\[IndentingNewLine]", 
+          RowBox[{"{", 
+           RowBox[{"j", ",", 
+            RowBox[{"1", "+", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "3"}], "]"}]}], ",", 
+            RowBox[{"w", "-", "1"}], ",", 
+            RowBox[{"1", "+", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "2"}], "]"}]}]}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"i", ",", 
+            RowBox[{"1", "+", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "3"}], "]"}]}], ",", 
+            RowBox[{"h", "-", "1"}], ",", 
+            RowBox[{"1", "+", "1", "-", 
+             RowBox[{"Mod", "[", 
+              RowBox[{"k", ",", "2"}], "]"}]}]}], "}"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", "24"}], "}"}]}], "]"}], ";", 
+      RowBox[{"Image", "[", 
+       RowBox[{
+        RowBox[{"pixelArrays", "[", 
+         RowBox[{"[", "n", "]"}], "]"}], ",", "\"\<Bit16\>\""}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"n", ",", 
+       RowBox[{"Length", "[", "pixelArrays", "]"}]}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Do", "[", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Export", "[", 
+    RowBox[{
+     RowBox[{"outputDirectory", "<>", "\"\<\\\\fixedMask\>\"", " ", "<>", " ", 
+      RowBox[{"ToString", "[", "i", "]"}], "<>", "\"\<.tif\>\""}], ",", 
+     RowBox[{"fixedMasks", "[", 
+      RowBox[{"[", "i", "]"}], "]"}]}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", 
+     RowBox[{"Length", "[", "fixedMasks", "]"}]}], "}"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.948807384392912*^9, 3.9488074228161125`*^9}, 
+   3.948815535716301*^9},
+ CellLabel->"In[33]:=",ExpressionUUID->"eb11ed98-a47c-bc49-93e5-baefa2384b53"]
+},
+Evaluator->"Local",
+WindowSize->{949, 557},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"13.2 for Microsoft Windows (64-bit) (November 18, 2022)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"6f3e0b7a-94b5-4fa7-90e7-d6317d83523d"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 6768, 165, 333, "Input",ExpressionUUID->"435defd4-a5c3-8f4f-b396-49f45de57a8f"],
+Cell[7329, 187, 6766, 165, 333, "Input",ExpressionUUID->"cac4a2c9-946a-4c42-b0d1-088d7480f5c9"],
+Cell[14098, 354, 5804, 152, 314, "Input",ExpressionUUID->"e0ee3b95-6c8b-a044-8f7b-e8279da5ad22"],
+Cell[19905, 508, 5799, 152, 314, "Input",ExpressionUUID->"eb11ed98-a47c-bc49-93e5-baefa2384b53"]
+}
+]
+*)
+
